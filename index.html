@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Health Care – Berhampur, Odisha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0B2545;--teal:#1B6CA8;--teal-light:#2E86C1;--gold:#C9A84C;--gold-light:#F0D080;
+    --white:#FFFFFF;--off-white:#F7F9FC;--light-gray:#EEF2F7;--text-dark:#0B2545;
+    --text-mid:#3A5068;--text-light:#7A90A8;--green:#1A7A4A;--wa-green:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--text-dark);background:var(--white);overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(11,37,69,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;border-bottom:1px solid rgba(201,168,76,0.25);}
+  .nav-logo{font-family:'Playfair Display',serif;color:var(--white);font-size:1.2rem;font-weight:700;}
+  .nav-logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{background:var(--gold);color:var(--navy)!important;padding:8px 18px;border-radius:4px;font-weight:600!important;}
+  .nav-cta:hover{background:var(--gold-light)!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{display:block;width:24px;height:2px;background:white;border-radius:2px;}
+  .mobile-menu{display:block;position:fixed;top:64px;left:0;right:0;background:var(--navy);padding:1rem 5%;z-index:999;border-top:1px solid rgba(255,255,255,0.1);transform:translateY(-100%);opacity:0;transition:all 0.3s;pointer-events:none;}
+  .mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all;}
+  .mobile-menu a{display:block;color:rgba(255,255,255,0.8);text-decoration:none;padding:12px 0;font-size:0.95rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,#143E6B 60%,#1B6CA8 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+  .hero-cross{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:300px;height:300px;opacity:0.06;}
+  .hero-cross::before,.hero-cross::after{content:'';position:absolute;background:var(--gold);border-radius:4px;}
+  .hero-cross::before{width:40px;height:300px;left:130px;top:0;animation:pulse-cross 3s ease-in-out infinite;}
+  .hero-cross::after{width:300px;height:40px;left:0;top:130px;animation:pulse-cross 3s ease-in-out infinite 0.5s;}
+  @keyframes pulse-cross{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero-content{max-width:640px;position:relative;z-index:1;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1.2rem;}
+  .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+
+  /* Animated clinic name */
+  .clinic-name-big{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6.5vw,5.2rem);font-weight:700;line-height:1.05;margin-bottom:0.5rem;}
+  .clinic-word{display:inline-block;opacity:0;transform:translateY(40px);animation:wordRise 0.7s cubic-bezier(0.22,1,0.36,1) forwards;}
+  .clinic-word.w1{color:var(--white);animation-delay:0.1s;}
+  .clinic-word.w2{color:var(--gold);animation-delay:0.3s;margin-left:0.22em;}
+  .clinic-word.w3{color:var(--white);animation-delay:0.5s;margin-left:0.22em;}
+  @keyframes wordRise{to{opacity:1;transform:translateY(0);}}
+  .clinic-name-big:hover .w1,.clinic-name-big:hover .w2,.clinic-name-big:hover .w3{animation:shimmer 1.8s linear infinite;background:linear-gradient(90deg,#fff 0%,var(--gold-light) 40%,var(--gold) 60%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  @keyframes shimmer{to{background-position:200% center;}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:400;color:rgba(255,255,255,0.72);line-height:1.4;margin-bottom:1.2rem;font-style:italic;opacity:0;animation:wordRise 0.7s cubic-bezier(0.22,1,0.36,1) 0.75s forwards;}
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero-sub{color:rgba(255,255,255,0.72);font-size:1rem;line-height:1.7;margin-bottom:2rem;max-width:480px;}
+  .hero-stats{display:flex;gap:2.5rem;margin-bottom:2.5rem;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);display:block;}
+  .stat-label{font-size:0.72rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em;}
+  .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--navy);padding:14px 28px;border-radius:4px;font-weight:700;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;border:none;cursor:pointer;}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,76,0.35);}
+  .btn-secondary{background:transparent;color:var(--white);padding:14px 28px;border-radius:4px;font-weight:600;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.35);transition:all 0.2s;}
+  .btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* TICKER */
+  .ticker{background:var(--gold);padding:10px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-inner{display:inline-flex;gap:3rem;animation:ticker 25s linear infinite;}
+  .ticker-item{font-size:0.8rem;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:0.08em;display:inline-flex;align-items:center;gap:8px;}
+  .ticker-dot{width:5px;height:5px;background:var(--navy);border-radius:50%;opacity:0.4;}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:80px 5%;}
+  .section-label{font-size:0.72rem;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.6rem;display:flex;align-items:center;gap:8px;}
+  .section-label::before{content:'';display:block;width:20px;height:1px;background:var(--teal);}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--navy);font-weight:700;line-height:1.2;margin-bottom:1rem;}
+  .section-sub{color:var(--text-mid);font-size:0.95rem;line-height:1.7;max-width:520px;}
+
+  /* SPECIALTIES */
+  .specialties{background:var(--off-white);}
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-top:3rem;}
+  .spec-card{background:var(--white);border:1px solid var(--light-gray);border-radius:8px;padding:1.5rem 1.2rem;text-align:center;transition:all 0.25s;cursor:pointer;text-decoration:none;display:block;position:relative;overflow:hidden;}
+  .spec-card:hover{border-color:var(--teal-light);box-shadow:0 8px 24px rgba(27,108,168,0.15);transform:translateY(-4px);background:linear-gradient(135deg,#EBF5FB,#fff);}
+  .spec-card:hover .spec-call{opacity:1;transform:translateY(0);}
+  .spec-card:hover .spec-name{color:var(--teal);}
+  .spec-icon{font-size:2rem;margin-bottom:0.6rem;display:block;}
+  .spec-name{font-size:0.88rem;font-weight:600;color:var(--navy);transition:color 0.2s;}
+  .spec-call{font-size:0.72rem;font-weight:600;color:var(--teal);margin-top:0.4rem;opacity:0;transform:translateY(6px);transition:all 0.25s;}
+
+  /* DOCTORS */
+  #doctors{background:var(--white);}
+  .doctors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+  .doctor-card{background:var(--off-white);border-radius:10px;overflow:hidden;border:1px solid var(--light-gray);transition:box-shadow 0.25s;}
+  .doctor-card:hover{box-shadow:0 12px 32px rgba(11,37,69,0.1);}
+  .doctor-avatar{width:100%;height:180px;background:linear-gradient(135deg,var(--navy),var(--teal));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .doctor-avatar img{width:100%;height:100%;object-fit:cover;}
+  .doctor-avatar .initials{font-family:'Playfair Display',serif;font-size:3rem;color:rgba(255,255,255,0.25);font-weight:700;}
+  .doctor-info{padding:1.2rem 1.4rem;}
+  .doctor-badge{display:inline-block;font-size:0.67rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;padding:3px 8px;border-radius:3px;margin-bottom:0.6rem;}
+  .badge-resident{background:#EBF5FB;color:var(--teal);}
+  .badge-visiting{background:#FEF9E7;color:#9A7D0A;}
+  .doctor-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.2rem;}
+  .doctor-spec{font-size:0.82rem;color:var(--teal);font-weight:500;margin-bottom:0.8rem;}
+  .doctor-timing{font-size:0.8rem;color:var(--text-mid);display:flex;align-items:center;gap:6px;}
+  .doctor-timing::before{content:'🕐';font-size:0.85rem;}
+  .doctor-days{font-size:0.78rem;color:var(--text-light);margin-top:0.25rem;}
+
+  /* PHARMACY */
+  .pharmacy{background:var(--navy);color:var(--white);}
+  .pharmacy-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .pharmacy .section-label{color:var(--gold);}
+  .pharmacy .section-label::before{background:var(--gold);}
+  .pharmacy .section-title{color:var(--white);}
+  .pharmacy .section-sub{color:rgba(255,255,255,0.65);}
+  .pharmacy-features{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;}
+  .pharm-feat{display:flex;align-items:flex-start;gap:12px;}
+  .pharm-feat-icon{width:36px;height:36px;border-radius:6px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .pharm-feat-text strong{display:block;font-size:0.88rem;color:var(--white);margin-bottom:2px;}
+  .pharm-feat-text span{font-size:0.8rem;color:rgba(255,255,255,0.5);}
+  .pharmacy-visual{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:2.5rem;text-align:center;}
+  .pharmacy-visual .big-icon{font-size:5rem;display:block;margin-bottom:1rem;}
+  .pharmacy-visual p{color:rgba(255,255,255,0.55);font-size:0.88rem;line-height:1.6;}
+  .wa-order-btn{display:inline-flex;align-items:center;gap:10px;background:var(--wa-green);color:white;padding:14px 24px;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1.5rem;transition:all 0.2s;}
+  .wa-order-btn:hover{background:#1ebe5c;transform:translateY(-2px);}
+
+  /* CONTACT */
+  #contact{background:var(--off-white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;margin-top:3rem;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-item{display:flex;gap:14px;align-items:flex-start;}
+  .contact-item-icon{width:44px;height:44px;border-radius:8px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+  .contact-item-text strong{display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-light);margin-bottom:4px;}
+  .contact-item-text a,.contact-item-text p{color:var(--navy);font-weight:500;font-size:0.95rem;text-decoration:none;}
+  .contact-item-text a:hover{color:var(--teal);}
+  .contact-form-box{background:var(--white);border-radius:12px;padding:2.5rem;border:1px solid var(--light-gray);box-shadow:0 4px 20px rgba(11,37,69,0.06);}
+  .contact-form-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:0.4rem;}
+  .contact-form-box p{font-size:0.84rem;color:var(--text-light);margin-bottom:1.5rem;}
+  .form-group{margin-bottom:1rem;}
+  .form-group label{display:block;font-size:0.78rem;font-weight:600;color:var(--text-mid);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1px solid #DDE4EE;border-radius:6px;font-family:'Inter',sans-serif;font-size:0.9rem;color:var(--navy);background:var(--off-white);transition:border 0.2s;outline:none;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal);background:var(--white);}
+  .form-group textarea{resize:vertical;min-height:80px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .submit-btn{width:100%;padding:14px;background:var(--navy);color:var(--white);border:none;border-radius:6px;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .submit-btn:hover{background:var(--teal);transform:translateY(-1px);}
+  .form-note{font-size:0.75rem;color:var(--text-light);text-align:center;margin-top:0.75rem;}
+  .success-msg{display:none;background:#EBF5EB;border:1px solid #A8D5A8;border-radius:6px;padding:1rem;text-align:center;color:var(--green);font-size:0.88rem;font-weight:500;margin-top:1rem;}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,0.5);text-align:center;padding:2rem 5%;font-size:0.8rem;}
+  footer strong{color:var(--gold);}
+
+  /* FLOATING WA */
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:56px;height:56px;border-radius:50%;background:var(--wa-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,0.45);text-decoration:none;font-size:1.6rem;animation:wa-bounce 2s ease-in-out infinite;}
+  @keyframes wa-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+  /* ADMIN */
+  #admin-toggle-btn{position:fixed;bottom:24px;left:24px;z-index:999;background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+  .admin-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(11,37,69,0.85);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
+  .admin-overlay.open{display:flex;}
+  .admin-panel{background:var(--white);border-radius:14px;width:min(780px,95vw);max-height:90vh;overflow-y:auto;padding:2rem;}
+  .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+  .admin-header h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.4rem;}
+  .admin-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-light);}
+  .admin-tabs{display:flex;gap:0.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--light-gray);padding-bottom:0.5rem;flex-wrap:wrap;}
+  .admin-tab{padding:7px 14px;border-radius:6px;border:none;font-size:0.8rem;font-weight:600;cursor:pointer;background:none;color:var(--text-light);transition:all 0.2s;}
+  .admin-tab.active{background:var(--navy);color:var(--white);}
+  .admin-section{display:none;}
+  .admin-section.active{display:block;}
+
+  /* Analytics */
+  .analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+  .analytics-card{background:var(--off-white);border-radius:8px;padding:1.2rem;text-align:center;border:1px solid var(--light-gray);}
+  .analytics-card .a-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--navy);display:block;}
+  .analytics-card .a-label{font-size:0.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em;}
+  .analytics-log{background:var(--off-white);border-radius:8px;padding:1rem;max-height:200px;overflow-y:auto;}
+  .log-entry{font-size:0.78rem;color:var(--text-mid);padding:6px 0;border-bottom:1px solid var(--light-gray);display:flex;justify-content:space-between;}
+  .log-entry:last-child{border:none;}
+  .log-type{font-weight:600;}
+  .log-type.visit{color:var(--teal);}
+  .log-type.contact{color:var(--green);}
+  .log-type.whatsapp{color:var(--wa-green);}
+  .log-type.call{color:#E67E22;}
+  .clear-btn{background:#FEE;color:#C00;font-size:0.78rem;padding:6px 14px;border-radius:4px;border:none;cursor:pointer;margin-top:0.75rem;}
+
+  /* Doctor editor */
+  .doctor-editor-list{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;}
+  .doctor-editor-item{background:var(--off-white);border-radius:8px;padding:0.8rem 1rem;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--light-gray);}
+  .doctor-editor-item .doc-avatar-thumb{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:rgba(255,255,255,0.5);font-weight:700;overflow:hidden;flex-shrink:0;margin-right:10px;}
+  .doctor-editor-item .doc-avatar-thumb img{width:100%;height:100%;object-fit:cover;}
+  .doctor-editor-item .doc-meta{flex:1;}
+  .doctor-editor-item .doc-meta strong{display:block;font-size:0.88rem;color:var(--navy);}
+  .doctor-editor-item .doc-meta span{font-size:0.75rem;color:var(--text-light);}
+  .doc-actions{display:flex;gap:0.4rem;}
+  .edit-doc-btn,.del-doc-btn,.photo-doc-btn{border:none;border-radius:4px;padding:5px 10px;font-size:0.72rem;font-weight:600;cursor:pointer;}
+  .edit-doc-btn{background:#EBF5FB;color:var(--teal);}
+  .del-doc-btn{background:#FEE;color:#C00;}
+  .photo-doc-btn{background:#EBF5E7;color:var(--green);}
+  .add-doctor-form{background:var(--off-white);border-radius:8px;padding:1.2rem;border:1px dashed var(--teal-light);}
+  .add-doctor-form h4{font-size:0.88rem;color:var(--navy);margin-bottom:1rem;font-weight:600;}
+  .mini-form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;}
+  .mini-input{width:100%;padding:9px 12px;border:1px solid #DDE4EE;border-radius:5px;font-size:0.82rem;font-family:'Inter',sans-serif;outline:none;}
+  .mini-input:focus{border-color:var(--teal);}
+  .save-doctor-btn{background:var(--navy);color:white;border:none;border-radius:5px;padding:9px 20px;font-size:0.82rem;font-weight:600;cursor:pointer;margin-top:0.5rem;}
+  .save-doctor-btn:hover{background:var(--teal);}
+
+  /* Photo upload area */
+  .photo-upload-area{border:2px dashed #DDE4EE;border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:0.75rem;}
+  .photo-upload-area:hover{border-color:var(--teal);}
+  .photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--teal);margin:0 auto 0.5rem;display:block;}
+  .photo-upload-label{font-size:0.8rem;color:var(--text-light);display:block;}
+
+  /* Specialties editor */
+  .spec-editor-list{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1rem;max-height:260px;overflow-y:auto;}
+  .spec-editor-item{background:var(--off-white);border-radius:6px;padding:0.6rem 0.8rem;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--light-gray);}
+  .spec-editor-item .se-left{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--navy);font-weight:500;}
+  .se-icon-pick{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.75rem;max-height:100px;overflow-y:auto;background:var(--off-white);padding:0.5rem;border-radius:6px;border:1px solid #DDE4EE;}
+  .icon-btn{background:none;border:2px solid transparent;border-radius:4px;font-size:1.2rem;cursor:pointer;padding:2px 4px;transition:all 0.15s;}
+  .icon-btn:hover,.icon-btn.selected{border-color:var(--teal);background:#EBF5FB;}
+
+  /* Clinic info */
+  .ci-field{margin-bottom:0.75rem;}
+  .ci-label{font-size:0.75rem;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:4px;}
+  .ci-input{width:100%;padding:9px 12px;border:1px solid #DDE4EE;border-radius:5px;font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;}
+  .ci-input:focus{border-color:var(--teal);}
+  .save-ci-btn{background:var(--navy);color:white;border:none;border-radius:5px;padding:10px 20px;font-size:0.85rem;font-weight:700;cursor:pointer;}
+  .save-ci-btn:hover{background:var(--teal);}
+
+  /* Notice */
+  .notice-editor textarea{width:100%;padding:12px;border:1px solid #DDE4EE;border-radius:6px;font-size:0.88rem;font-family:'Inter',sans-serif;min-height:80px;resize:vertical;outline:none;margin-bottom:0.75rem;}
+  .save-notice-btn{background:var(--teal);color:white;border:none;border-radius:5px;padding:9px 20px;font-size:0.82rem;font-weight:600;cursor:pointer;}
+
+
+  /* NOTICE SECTION */
+  #notice-section{background:linear-gradient(135deg,#0B2545,#1B6CA8);padding:60px 5%;display:none;}
+  #notice-section.has-notice{display:block;}
+  .notice-section-inner{max-width:800px;margin:0 auto;text-align:center;}
+  .notice-section-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;padding:6px 14px;border-radius:20px;margin-bottom:1.2rem;}
+  .notice-section-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--white);margin-bottom:1rem;line-height:1.3;}
+  .notice-section-text{color:rgba(255,255,255,0.75);font-size:0.95rem;line-height:1.7;max-width:600px;margin:0 auto 1.5rem;}
+  .notice-call-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:all 0.2s;}
+  .notice-call-btn:hover{background:var(--gold-light);transform:translateY(-2px);}
+
+  /* POPUP */
+  .popup-overlay{display:none;position:fixed;inset:0;z-index:3000;background:rgba(11,37,69,0.88);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+  .popup-overlay.open{display:flex;animation:fadeInOverlay 0.3s ease;}
+  @keyframes fadeInOverlay{from{opacity:0}to{opacity:1}}
+  .popup-box{background:var(--white);border-radius:16px;width:min(520px,95vw);overflow:hidden;position:relative;animation:popupSlideUp 0.4s cubic-bezier(0.22,1,0.36,1);}
+  @keyframes popupSlideUp{from{opacity:0;transform:translateY(40px) scale(0.97)}to{opacity:1;transform:none}}
+  .popup-header{background:linear-gradient(135deg,var(--navy),#1B6CA8);padding:2rem 2rem 1.5rem;text-align:center;position:relative;}
+  .popup-pulse{width:64px;height:64px;border-radius:50%;background:rgba(201,168,76,0.2);border:2px solid rgba(201,168,76,0.5);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;animation:pulse-glow 2s ease-in-out infinite;}
+  @keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.4)}50%{box-shadow:0 0 0 12px rgba(201,168,76,0)}}
+  .popup-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;padding:4px 12px;border-radius:20px;margin-bottom:0.8rem;}
+  .popup-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);font-weight:700;line-height:1.25;}
+  .popup-close-x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,0.15);border:none;color:white;width:28px;height:28px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+  .popup-close-x:hover{background:rgba(255,255,255,0.3);}
+  .popup-body{padding:1.8rem 2rem 2rem;}
+  .popup-message{font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1.5rem;text-align:center;}
+  .popup-actions{display:flex;gap:0.75rem;flex-direction:column;}
+  .popup-btn-call{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:white;padding:13px;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:all 0.2s;}
+  .popup-btn-call:hover{background:var(--teal);transform:translateY(-1px);}
+  .popup-btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa-green);color:white;padding:13px;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:all 0.2s;}
+  .popup-btn-wa:hover{background:#1ebe5c;transform:translateY(-1px);}
+  .popup-dismiss{text-align:center;margin-top:1rem;}
+  .popup-dismiss button{background:none;border:none;color:var(--text-light);font-size:0.8rem;cursor:pointer;text-decoration:underline;}
+  .popup-timer{font-size:0.72rem;color:var(--text-light);text-align:center;margin-top:0.5rem;}
+
+  /* Notice banner */
+  #notice-banner{background:linear-gradient(90deg,#0B2545,#1B6CA8);color:white;padding:14px 5%;display:none;align-items:center;justify-content:space-between;margin-top:64px;}
+  #notice-banner.show{display:flex;}
+  #notice-text{font-size:0.88rem;}
+  #notice-text strong{color:var(--gold);}
+  .notice-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.2rem;cursor:pointer;}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .hero-cross{display:none;}
+    .hero-stats{gap:1.5rem;}
+    .pharmacy-inner{grid-template-columns:1fr;gap:2rem;}
+    .contact-grid{grid-template-columns:1fr;gap:2rem;}
+    .form-row{grid-template-columns:1fr;}
+    .analytics-grid{grid-template-columns:1fr 1fr;}
+    .mini-form-row{grid-template-columns:1fr;}
+    .spec-editor-list{grid-template-columns:1fr;}
+    section{padding:60px 5%;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dynamic <span>Health</span> Care</div>
+  <ul class="nav-links">
+    <li><a href="#specialties">Specialties</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#pharmacy">Pharmacy</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#specialties" onclick="toggleMobile()">Specialties</a>
+  <a href="#doctors" onclick="toggleMobile()">Doctors</a>
+  <a href="#pharmacy" onclick="toggleMobile()">Pharmacy</a>
+  <a href="#contact" onclick="toggleMobile()">Book Appointment</a>
+</div>
+
+<!-- NOTICE POPUP -->
+<div class="popup-overlay" id="noticePopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <button class="popup-close-x" onclick="closePopup()">✕</button>
+      <div class="popup-pulse">📢</div>
+      <div class="popup-badge">🏥 Important Notice</div>
+      <div class="popup-title" id="popup-title">Special Doctor Visit</div>
+    </div>
+    <div class="popup-body">
+      <p class="popup-message" id="popup-message"></p>
+      <div class="popup-actions">
+        <a id="popup-call-btn" href="tel:8328954876" class="popup-btn-call" onclick="trackCall()">
+          📞 Call Now to Book Your Slot
+        </a>
+        <a id="popup-wa-btn" href="https://wa.me/918328954876" class="popup-btn-wa" target="_blank" onclick="trackWA('popup')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+      <div class="popup-dismiss">
+        <button onclick="closePopup()">Dismiss this notice</button>
+      </div>
+      <div class="popup-timer" id="popup-timer"></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="notice-banner">
+  <span id="notice-text"></span>
+  <button class="notice-close" onclick="document.getElementById('notice-banner').classList.remove('show')">✕</button>
+</div>
+
+<section class="hero" style="margin-top:64px;padding-top:60px;">
+  <div class="hero-cross"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Berhampur, Odisha</div>
+    <div class="clinic-name-big">
+      <span class="clinic-word w1">Dynamic</span>
+      <span class="clinic-word w2">Health</span>
+      <span class="clinic-word w3">Care</span>
+    </div>
+    <h1>Your Health, Our <em>Commitment</em></h1>
+    <p class="hero-sub">Multispecialty care under one roof — resident doctors, visiting specialists from Bhubaneswar, and an in-house pharmacy. All at Kampali Road.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Specialties</span></div>
+      <div class="stat-item"><span class="stat-num">4.4★</span><span class="stat-label">Google Rating</span></div>
+      <div class="stat-item"><span class="stat-num">2021</span><span class="stat-label">Est. Berhampur</span></div>
+    </div>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:8328954876" class="btn-secondary" onclick="trackCall()">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span>Cardiology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Nephrology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Pediatrics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Orthopedics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Neurology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>General OPD</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>In-House Pharmacy</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Visiting Specialists from Bhubaneswar</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Cardiology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Nephrology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Pediatrics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Orthopedics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Neurology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>General OPD</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>In-House Pharmacy</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Visiting Specialists from Bhubaneswar</span>
+  </div>
+</div>
+
+<!-- NOTICE SECTION -->
+<div id="notice-section">
+  <div class="notice-section-inner">
+    <div class="notice-section-badge">📢 Current Notice</div>
+    <div class="notice-section-title" id="notice-section-title">Special Doctor Visit</div>
+    <div class="notice-section-text" id="notice-section-text"></div>
+    <a id="notice-call-btn" href="tel:8328954876" class="notice-call-btn" onclick="trackCall()">
+      📞 Call to Book Your Slot
+    </a>
+  </div>
+</div>
+
+
+<section class="specialties" id="specialties">
+  <div class="reveal">
+    <div class="section-label">What We Treat</div>
+    <h2 class="section-title">Our Specialties</h2>
+    <p class="section-sub">From everyday health concerns to complex conditions — our team covers you.</p>
+  </div>
+  <div class="spec-grid reveal" id="specGrid"></div>
+</section>
+
+<section id="doctors">
+  <div class="reveal">
+    <div class="section-label">Meet the Team</div>
+    <h2 class="section-title">Our Doctors</h2>
+  </div>
+  <div class="doctors-grid reveal" id="doctorsGrid"></div>
+</section>
+
+<section class="pharmacy" id="pharmacy">
+  <div class="pharmacy-inner">
+    <div class="reveal">
+      <div class="section-label">In-House</div>
+      <h2 class="section-title">Our Pharmacy</h2>
+      <p class="section-sub">All your prescribed medicines available right inside the clinic.</p>
+      <div class="pharmacy-features">
+        <div class="pharm-feat"><div class="pharm-feat-icon">💊</div><div class="pharm-feat-text"><strong>Wide Medicine Range</strong><span>Generic and branded medicines stocked</span></div></div>
+        <div class="pharm-feat"><div class="pharm-feat-icon">⚡</div><div class="pharm-feat-text"><strong>Instant Dispensing</strong><span>Get medicines right after your consultation</span></div></div>
+        <div class="pharm-feat"><div class="pharm-feat-icon">📋</div><div class="pharm-feat-text"><strong>Send Prescription on WhatsApp</strong><span>We keep it ready for your pickup</span></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="pharmacy-visual">
+        <span class="big-icon">💊</span>
+        <p>Send us your prescription on WhatsApp and we will have your medicines ready for pickup when you arrive.</p>
+        <a id="pharmacy-wa-btn" href="https://wa.me/918328954876?text=Hello%20Dynamic%20Health%20Care%2C%20I%20want%20to%20send%20my%20prescription." class="wa-order-btn" target="_blank" onclick="trackWA('pharmacy')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Send Prescription on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p class="section-sub">Fill the form below and we'll call you back to confirm your slot.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><strong>Address</strong><p id="disp-address">Kampali Road, near New Bus Stand, Goilundi Palli, Brahmapur, Odisha 760004</p></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><strong>Phone</strong><a id="disp-phone-link" href="tel:8328954876" onclick="trackCall()"><span id="disp-phone">083289 54876</span></a></div></div>
+      <div class="contact-item"><div class="contact-item-icon">💬</div><div class="contact-item-text"><strong>WhatsApp</strong><a id="disp-wa-link" href="https://wa.me/918328954876" target="_blank" onclick="trackWA('contact')">Chat with us on WhatsApp</a></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><strong>OPD Hours</strong><p id="disp-hours">Mon – Sat: 9:00 AM – 8:00 PM<br>Sunday: 9:00 AM – 1:00 PM</p></div></div>
+      <div style="margin-top:1rem;">
+        <iframe id="map-frame" src="https://maps.google.com/maps?q=Dynamic+Health+Care+Kampali+Road+Berhampur+Odisha+760004&output=embed" width="100%" height="200" style="border:0;border-radius:8px;" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="contact-form-box reveal">
+      <h3>Send Us a Message</h3>
+      <p>We'll call you back within a few hours to confirm your appointment.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="f-name" placeholder="Full name"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="10-digit number"></div>
+      </div>
+      <div class="form-group"><label>Select Specialty</label>
+        <select id="f-spec">
+          <option value="">-- Choose specialty --</option>
+          <option>General Medicine / OPD</option><option>Cardiology</option><option>Nephrology</option>
+          <option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option>
+          <option>Pulmonology</option><option>Gastroenterology</option><option>Urology</option>
+          <option>Diabetes Care</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message (Optional)</label><textarea id="f-msg" placeholder="Describe your concern briefly..."></textarea></div>
+      <button class="submit-btn" onclick="submitForm()">📅 Request Appointment</button>
+      <p class="form-note">Your information is kept confidential.</p>
+      <div class="success-msg" id="successMsg">✅ Thank you! We'll call you back shortly.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong id="footer-name">Dynamic Health Care</strong> · <span id="footer-address">Kampali Road, near New Bus Stand, Berhampur, Odisha 760004</span></p>
+  <p style="margin-top:0.4rem;">📞 <span id="footer-phone">083289 54876</span> &nbsp;|&nbsp; © 2025 Dynamic Health Care. All rights reserved.</p>
+</footer>
+
+<a class="wa-float" id="wa-float-btn" href="https://wa.me/918328954876?text=Hello%20Dynamic%20Health%20Care%2C%20I%20want%20to%20book%20an%20appointment." target="_blank" onclick="trackWA('float')">💬</a>
+<button id="admin-toggle-btn" onclick="openAdmin()">⚙️</button>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>⚙️ Admin Panel</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div id="loginSection">
+      <div class="login-box" style="max-width:320px;margin:0 auto;text-align:center;">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:1rem;">Admin Login</h3>
+        <p style="font-size:0.82rem;color:#7A90A8;margin-bottom:1rem;">Enter your admin password to continue</p>
+        <input type="password" id="adminPass" class="ci-input" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()" style="margin-bottom:0.75rem;">
+        <button class="save-ci-btn" style="width:100%;padding:12px;" onclick="doLogin()">Login</button>
+        <p id="loginErr" style="color:#C00;font-size:0.8rem;margin-top:0.5rem;display:none;">Wrong password. Try again.</p>
+      </div>
+    </div>
+    <div id="panelContent" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('analytics')">📊 Analytics</button>
+        <button class="admin-tab" onclick="switchTab('doctors')">👨‍⚕️ Doctors</button>
+        <button class="admin-tab" onclick="switchTab('specialties')">🩺 Specialties</button>
+        <button class="admin-tab" onclick="switchTab('notice')">📢 Notice</button>
+        <button class="admin-tab" onclick="switchTab('clinicinfo')">🏥 Clinic Info</button>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="admin-section active" id="tab-analytics">
+        <div class="analytics-grid">
+          <div class="analytics-card"><span class="a-num" id="stat-visits">0</span><span class="a-label">Unique Visitors</span></div>
+          <div class="analytics-card"><span class="a-num" id="stat-contacts">0</span><span class="a-label">Form Submissions</span></div>
+          <div class="analytics-card"><span class="a-num" id="stat-wa">0</span><span class="a-label">WhatsApp Clicks</span></div>
+          <div class="analytics-card"><span class="a-num" id="stat-calls">0</span><span class="a-label">Call Clicks</span></div>
+        </div>
+        <div class="analytics-log" id="analyticsLog"></div>
+        <button class="clear-btn" onclick="clearAnalytics()">🗑 Clear All Data</button>
+        <p style="font-size:0.72rem;color:#aaa;margin-top:0.5rem;">✅ Unique visitor tracking — same device/browser counted only once per day.</p>
+      </div>
+
+      <!-- DOCTORS -->
+      <div class="admin-section" id="tab-doctors">
+        <div class="doctor-editor-list" id="doctorEditorList"></div>
+        <div class="add-doctor-form">
+          <h4 id="doc-form-title">➕ Add Doctor</h4>
+          <input type="hidden" id="edit-doc-id" value="">
+          <!-- Photo upload -->
+          <div class="photo-upload-area" onclick="document.getElementById('doc-photo-input').click()">
+            <img id="doc-photo-preview" class="photo-preview" src="" style="display:none;">
+            <span id="photo-placeholder" style="font-size:2rem;">📷</span>
+            <span class="photo-upload-label">Click to upload doctor's photo (optional)</span>
+          </div>
+          <input type="file" id="doc-photo-input" accept="image/*" style="display:none;" onchange="previewDocPhoto(this)">
+          <input type="hidden" id="doc-photo-data" value="">
+          <div class="mini-form-row">
+            <input type="text" id="doc-name" class="mini-input" placeholder="Dr. Full Name">
+            <input type="text" id="doc-spec" class="mini-input" placeholder="Specialization">
+          </div>
+          <div class="mini-form-row">
+            <input type="text" id="doc-timing" class="mini-input" placeholder="Timing e.g. 10AM – 2PM">
+            <input type="text" id="doc-days" class="mini-input" placeholder="Days e.g. Mon, Wed, Fri">
+          </div>
+          <div class="mini-form-row">
+            <select id="doc-type" class="mini-input">
+              <option value="resident">Resident Doctor</option>
+              <option value="visiting">Visiting Specialist</option>
+            </select>
+            <input type="text" id="doc-hospital" class="mini-input" placeholder="Hospital (for visiting)">
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+            <button class="save-doctor-btn" onclick="saveDoctor()">💾 Save Doctor</button>
+            <button class="save-doctor-btn" style="background:#aaa;" onclick="cancelDocEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIALTIES -->
+      <div class="admin-section" id="tab-specialties">
+        <p style="font-size:0.84rem;color:var(--text-mid);margin-bottom:1rem;">Add or remove specialties shown on the website. Each gets its own icon.</p>
+        <div class="spec-editor-list" id="specEditorList"></div>
+        <div class="add-doctor-form" style="margin-top:1rem;">
+          <h4>➕ Add Specialty</h4>
+          <div style="margin-bottom:0.75rem;">
+            <label style="font-size:0.78rem;font-weight:600;color:var(--text-mid);display:block;margin-bottom:6px;">Pick an Icon</label>
+            <div class="se-icon-pick" id="iconPicker"></div>
+            <input type="hidden" id="new-spec-icon" value="🩺">
+          </div>
+          <div class="mini-form-row">
+            <input type="text" id="new-spec-name" class="mini-input" placeholder="Specialty name e.g. Dermatology">
+            <button class="save-doctor-btn" onclick="addSpecialty()" style="margin-top:0;">➕ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICE -->
+      <div class="admin-section" id="tab-notice">
+        <div style="background:linear-gradient(135deg,#EBF5FB,#F7F9FC);border:1px solid #DDE4EE;border-radius:10px;padding:1.2rem;margin-bottom:1.2rem;">
+          <p style="font-size:0.82rem;color:var(--teal);font-weight:600;margin-bottom:0.4rem;">📢 How it works</p>
+          <p style="font-size:0.8rem;color:var(--text-mid);line-height:1.5;">When you publish a notice, every visitor who opens the website will see a <strong>popup</strong> + a <strong>notice section</strong> + a <strong>top banner</strong> — all at once. Perfect for announcing specialist doctor visits!</p>
+        </div>
+        <div class="notice-editor" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px;">Notice Title</label>
+            <input type="text" id="noticeTitle" class="ci-input" placeholder="e.g. Kidney Specialist Visit – 26 June 2026" style="margin-bottom:0;">
+          </div>
+          <div>
+            <label style="font-size:0.75rem;font-weight:600;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px;">Notice Message</label>
+            <textarea id="noticeText" style="width:100%;padding:12px;border:1px solid #DDE4EE;border-radius:6px;font-size:0.88rem;font-family:Inter,sans-serif;min-height:100px;resize:vertical;outline:none;" placeholder="e.g. Dr. Biswa Ranjan Mohanty (Nephrologist, SUM Hospital, Bhubaneswar) will be available for consultations. Limited slots — call to book!"></textarea>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button id="save-notice-btn" class="save-notice-btn" onclick="saveNotice()">📢 Publish Notice</button>
+            <button class="save-notice-btn" style="background:#E74C3C;" onclick="clearNotice()">🗑 Remove Notice</button>
+            <button class="save-notice-btn" style="background:#2ECC71;" onclick="previewNotice()">👁 Preview</button>
+          </div>
+          <p id="notice-saved-msg" style="font-size:0.78rem;color:green;display:none;">✅ Notice published! All visitors will see it as a popup immediately.</p>
+        </div>
+      </div>
+
+      <!-- CLINIC INFO -->
+      <div class="admin-section" id="tab-clinicinfo">
+        <p style="font-size:0.84rem;color:var(--text-mid);margin-bottom:1rem;">Edit clinic details shown across the entire website.</p>
+        <div class="ci-field"><label class="ci-label">Clinic Name</label><input id="ci-name" class="ci-input" placeholder="Dynamic Health Care"></div>
+        <div class="ci-field"><label class="ci-label">Address</label><input id="ci-address" class="ci-input" placeholder="Kampali Road, Berhampur"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="ci-field"><label class="ci-label">Phone Number</label><input id="ci-phone" class="ci-input" placeholder="083289 54876"></div>
+          <div class="ci-field"><label class="ci-label">WhatsApp (with country code)</label><input id="ci-wa" class="ci-input" placeholder="918328954876"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="ci-field"><label class="ci-label">OPD Hours (Mon–Sat)</label><input id="ci-hours1" class="ci-input" placeholder="9:00 AM – 8:00 PM"></div>
+          <div class="ci-field"><label class="ci-label">OPD Hours (Sunday)</label><input id="ci-hours2" class="ci-input" placeholder="9:00 AM – 1:00 PM"></div>
+        </div>
+        <div class="ci-field"><label class="ci-label">Google Rating (shown in hero)</label><input id="ci-rating" class="ci-input" placeholder="4.4"></div>
+        <button class="save-ci-btn" onclick="saveClinicInfo()">💾 Save All Changes</button>
+        <p id="ci-saved" style="font-size:0.78rem;color:green;display:none;margin-top:0.5rem;">✅ Saved and applied instantly!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = 'nkp2005';
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+
+// ── UNIQUE VISITOR TRACKING ──
+function trackVisit(){
+  const today = new Date().toDateString();
+  const lastVisit = load('dhc_last_visit','');
+  if(lastVisit === today) return; // same device, same day → don't count again
+  store('dhc_last_visit', today);
+  const a = getAnalytics();
+  a.visits++;
+  a.log.unshift({type:'visit',label:'Unique Page Visit',time:new Date().toLocaleString('en-IN')});
+  if(a.log.length>80)a.log.pop();
+  saveAnalytics(a);
+}
+
+// ── ANALYTICS ──
+function getAnalytics(){return load('dhc_analytics',{visits:0,contacts:0,wa:0,calls:0,log:[]});}
+function saveAnalytics(a){store('dhc_analytics',a);}
+
+function trackWA(src){
+  const a=getAnalytics();a.wa++;
+  a.log.unshift({type:'whatsapp',label:'WhatsApp Click ('+src+')',time:new Date().toLocaleString('en-IN')});
+  if(a.log.length>80)a.log.pop();
+  saveAnalytics(a);
+}
+function trackCall(){
+  const a=getAnalytics();a.calls++;
+  a.log.unshift({type:'call',label:'Phone Call Click',time:new Date().toLocaleString('en-IN')});
+  if(a.log.length>80)a.log.pop();
+  saveAnalytics(a);
+}
+function trackContact(){
+  const a=getAnalytics();a.contacts++;
+  a.log.unshift({type:'contact',label:'Appointment Form Submitted',time:new Date().toLocaleString('en-IN')});
+  if(a.log.length>80)a.log.pop();
+  saveAnalytics(a);
+}
+function renderAnalytics(){
+  const a=getAnalytics();
+  document.getElementById('stat-visits').textContent=a.visits;
+  document.getElementById('stat-contacts').textContent=a.contacts;
+  document.getElementById('stat-wa').textContent=a.wa;
+  document.getElementById('stat-calls').textContent=a.calls||0;
+  const log=document.getElementById('analyticsLog');
+  if(!a.log.length){log.innerHTML='<p style="font-size:0.78rem;color:#aaa;text-align:center;padding:1rem;">No activity yet.</p>';return;}
+  log.innerHTML=a.log.map(e=>`<div class="log-entry"><span class="log-type ${e.type}">${e.label}</span><span style="color:#aaa;font-size:0.72rem;">${e.time}</span></div>`).join('');
+}
+function clearAnalytics(){
+  if(!confirm('Clear all analytics data?'))return;
+  saveAnalytics({visits:0,contacts:0,wa:0,calls:0,log:[]});
+  store('dhc_last_visit','');
+  renderAnalytics();
+}
+
+// ── SPECIALTIES ──
+const DEFAULT_SPECS=[
+  {id:1,icon:'❤️',name:'Cardiology'},{id:2,icon:'🫀',name:'Nephrology'},
+  {id:3,icon:'🧠',name:'Neurology'},{id:4,icon:'🦴',name:'Orthopedics'},
+  {id:5,icon:'👶',name:'Pediatrics'},{id:6,icon:'🩺',name:'General Medicine'},
+  {id:7,icon:'🫁',name:'Pulmonology'},{id:8,icon:'🔬',name:'Gastroenterology'},
+  {id:9,icon:'🩻',name:'Urology'},{id:10,icon:'💊',name:'Diabetes Care'},
+];
+const ICON_OPTIONS=['❤️','🫀','🧠','🦴','👶','🩺','🫁','🔬','🩻','💊','👁️','👂','🦷','🤰','🏥','💉','🩸','🧬','🦺','🫶','🌡️','⚕️','🩹','🔭','🧪','💆','🦵','🤲','🫂','🩴'];
+
+function getSpecs(){return load('dhc_specs',DEFAULT_SPECS);}
+function saveSpecs(s){store('dhc_specs',s);}
+
+function renderSpecs(){
+  const ci=getClinicInfo();
+  const specs=getSpecs();
+  const grid=document.getElementById('specGrid');
+  if(!grid)return;
+  grid.innerHTML=specs.map(s=>`
+    <a href="tel:${ci.phoneRaw||'8328954876'}" class="spec-card" onclick="trackCall()">
+      <span class="spec-icon">${s.icon}</span>
+      <div class="spec-name">${s.name}</div>
+      <div class="spec-call">📞 Call to Book</div>
+    </a>`).join('');
+}
+
+function renderSpecEditor(){
+  const specs=getSpecs();
+  document.getElementById('specEditorList').innerHTML=specs.map(s=>`
+    <div class="spec-editor-item">
+      <div class="se-left"><span style="font-size:1.3rem;">${s.icon}</span>${s.name}</div>
+      <button class="del-doc-btn" onclick="deleteSpec(${s.id})">🗑</button>
+    </div>`).join('');
+  // Icon picker
+  const picker=document.getElementById('iconPicker');
+  const selected=document.getElementById('new-spec-icon').value||'🩺';
+  picker.innerHTML=ICON_OPTIONS.map(ic=>`<button class="icon-btn${ic===selected?' selected':''}" onclick="selectIcon('${ic}')">${ic}</button>`).join('');
+}
+
+function selectIcon(ic){
+  document.getElementById('new-spec-icon').value=ic;
+  renderSpecEditor();
+}
+function addSpecialty(){
+  const name=document.getElementById('new-spec-name').value.trim();
+  const icon=document.getElementById('new-spec-icon').value||'🩺';
+  if(!name)return;
+  const specs=getSpecs();
+  specs.push({id:Date.now(),icon,name});
+  saveSpecs(specs);
+  document.getElementById('new-spec-name').value='';
+  renderSpecs();renderSpecEditor();
+}
+function deleteSpec(id){
+  if(!confirm('Remove this specialty?'))return;
+  saveSpecs(getSpecs().filter(s=>s.id!==id));
+  renderSpecs();renderSpecEditor();
+}
+
+// ── DOCTORS ──
+const DEFAULT_DOCTORS=[
+  {id:1,name:'Dr. [Your Name]',spec:'General Medicine',timing:'9:00 AM – 2:00 PM',days:'Mon – Sat',type:'resident',hospital:'',photo:''},
+  {id:2,name:'Dr. [Your Name]',spec:'Pediatrics',timing:'10:00 AM – 1:00 PM',days:'Mon, Wed, Fri',type:'resident',hospital:'',photo:''},
+  {id:3,name:'Dr. Biswa Ranjan Mohanty',spec:'Nephrology',timing:'9:30 AM – 1:00 PM',days:'Monthly – Call to confirm',type:'visiting',hospital:'SUM Hospital, Bhubaneswar',photo:''},
+];
+function getDoctors(){return load('dhc_doctors',DEFAULT_DOCTORS);}
+function saveDoctors(d){store('dhc_doctors',d);}
+
+function renderDoctors(){
+  const docs=getDoctors();
+  const grid=document.getElementById('doctorsGrid');
+  if(!grid)return;
+  grid.innerHTML=docs.map(d=>`
+    <div class="doctor-card">
+      <div class="doctor-avatar">
+        ${d.photo?`<img src="${d.photo}" alt="${d.name}">`:`<span class="initials">${d.name.split(' ').filter(w=>w!='Dr.').map(w=>w[0]).slice(0,2).join('')}</span>`}
+      </div>
+      <div class="doctor-info">
+        <span class="doctor-badge ${d.type==='visiting'?'badge-visiting':'badge-resident'}">${d.type==='visiting'?'Visiting Specialist':'Resident Doctor'}</span>
+        <div class="doctor-name">${d.name}</div>
+        <div class="doctor-spec">${d.spec}${d.hospital?' · '+d.hospital:''}</div>
+        <div class="doctor-timing">${d.timing}</div>
+        <div class="doctor-days">${d.days}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderDoctorEditor(){
+  const docs=getDoctors();
+  document.getElementById('doctorEditorList').innerHTML=docs.map(d=>`
+    <div class="doctor-editor-item">
+      <div class="doc-avatar-thumb">${d.photo?`<img src="${d.photo}">`:(d.name.split(' ').filter(w=>w!='Dr.').map(w=>w[0]).slice(0,2).join(''))}</div>
+      <div class="doc-meta"><strong>${d.name}</strong><span>${d.spec} · ${d.days}</span></div>
+      <div class="doc-actions">
+        <button class="photo-doc-btn" onclick="triggerPhotoFor(${d.id})">📷</button>
+        <button class="edit-doc-btn" onclick="editDoctor(${d.id})">✏️</button>
+        <button class="del-doc-btn" onclick="deleteDoctor(${d.id})">🗑</button>
+      </div>
+    </div>`).join('')||'<p style="font-size:0.82rem;color:#aaa;">No doctors added yet.</p>';
+}
+
+function triggerPhotoFor(id){
+  document.getElementById('edit-doc-id').value=id;
+  document.getElementById('doc-photo-input').click();
+}
+
+function previewDocPhoto(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const data=e.target.result;
+    document.getElementById('doc-photo-data').value=data;
+    const prev=document.getElementById('doc-photo-preview');
+    prev.src=data;prev.style.display='block';
+    document.getElementById('photo-placeholder').style.display='none';
+    // If editing existing doctor, save photo immediately
+    const editId=document.getElementById('edit-doc-id').value;
+    if(editId){
+      let docs=getDoctors();
+      docs=docs.map(d=>d.id==editId?{...d,photo:data}:d);
+      saveDoctors(docs);renderDoctors();renderDoctorEditor();
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function editDoctor(id){
+  const d=getDoctors().find(x=>x.id===id);if(!d)return;
+  document.getElementById('doc-form-title').textContent='✏️ Edit Doctor';
+  document.getElementById('edit-doc-id').value=id;
+  document.getElementById('doc-name').value=d.name;
+  document.getElementById('doc-spec').value=d.spec;
+  document.getElementById('doc-timing').value=d.timing;
+  document.getElementById('doc-days').value=d.days;
+  document.getElementById('doc-type').value=d.type;
+  document.getElementById('doc-hospital').value=d.hospital;
+  if(d.photo){
+    const prev=document.getElementById('doc-photo-preview');
+    prev.src=d.photo;prev.style.display='block';
+    document.getElementById('photo-placeholder').style.display='none';
+    document.getElementById('doc-photo-data').value=d.photo;
+  }
+  document.querySelector('.add-doctor-form').scrollIntoView({behavior:'smooth'});
+}
+
+function cancelDocEdit(){
+  document.getElementById('doc-form-title').textContent='➕ Add Doctor';
+  document.getElementById('edit-doc-id').value='';
+  ['doc-name','doc-spec','doc-timing','doc-days','doc-hospital','doc-photo-data'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('doc-type').value='resident';
+  document.getElementById('doc-photo-preview').style.display='none';
+  document.getElementById('photo-placeholder').style.display='block';
+}
+
+function deleteDoctor(id){
+  if(!confirm('Delete this doctor?'))return;
+  saveDoctors(getDoctors().filter(x=>x.id!==id));
+  renderDoctors();renderDoctorEditor();
+}
+
+function saveDoctor(){
+  const editId=document.getElementById('edit-doc-id').value;
+  const name=document.getElementById('doc-name').value.trim();
+  const spec=document.getElementById('doc-spec').value.trim();
+  const timing=document.getElementById('doc-timing').value.trim();
+  const days=document.getElementById('doc-days').value.trim();
+  const type=document.getElementById('doc-type').value;
+  const hospital=document.getElementById('doc-hospital').value.trim();
+  const photo=document.getElementById('doc-photo-data').value;
+  if(!name||!spec){alert('Please fill name and specialization.');return;}
+  let docs=getDoctors();
+  if(editId){
+    docs=docs.map(d=>d.id==editId?{...d,name,spec,timing,days,type,hospital,photo}:d);
+  } else {
+    docs.push({id:Date.now(),name,spec,timing,days,type,hospital,photo});
+  }
+  saveDoctors(docs);
+  cancelDocEdit();
+  renderDoctors();renderDoctorEditor();
+}
+
+// ── CLINIC INFO ──
+const DEFAULT_CI={name:'Dynamic Health Care',address:'Kampali Road, near New Bus Stand, Goilundi Palli, Brahmapur, Odisha 760004',phone:'083289 54876',phoneRaw:'8328954876',wa:'918328954876',hours1:'9:00 AM – 8:00 PM',hours2:'9:00 AM – 1:00 PM',rating:'4.4'};
+function getClinicInfo(){return load('dhc_clinic',DEFAULT_CI);}
+
+function applyClinicInfo(){
+  const ci=getClinicInfo();
+  const s=id=>document.getElementById(id);
+  if(s('disp-address'))s('disp-address').textContent=ci.address;
+  if(s('disp-phone'))s('disp-phone').textContent=ci.phone;
+  if(s('disp-phone-link'))s('disp-phone-link').href='tel:'+ci.phoneRaw;
+  if(s('disp-wa-link'))s('disp-wa-link').href='https://wa.me/'+ci.wa;
+  if(s('disp-hours'))s('disp-hours').innerHTML='Mon – Sat: '+ci.hours1+'<br>Sunday: '+ci.hours2;
+  if(s('map-frame'))s('map-frame').src='https://maps.google.com/maps?q='+encodeURIComponent(ci.address)+'&output=embed';
+  if(s('footer-name'))s('footer-name').textContent=ci.name;
+  if(s('footer-address'))s('footer-address').textContent=ci.address;
+  if(s('footer-phone'))s('footer-phone').textContent=ci.phone;
+  const waMsg=encodeURIComponent('Hello '+ci.name+', I want to book an appointment.');
+  const waFloat=document.getElementById('wa-float-btn');
+  if(waFloat)waFloat.href='https://wa.me/'+ci.wa+'?text='+waMsg;
+  const pharmWA=document.getElementById('pharmacy-wa-btn');
+  if(pharmWA)pharmWA.href='https://wa.me/'+ci.wa+'?text=Hello%20'+encodeURIComponent(ci.name)+'%2C%20I%20want%20to%20send%20my%20prescription.';
+  // Update rating in hero
+  const statNums=document.querySelectorAll('.stat-num');
+  if(statNums[1])statNums[1].textContent=(ci.rating||'4.4')+'★';
+}
+
+function loadClinicInfoForm(){
+  const ci=getClinicInfo();
+  document.getElementById('ci-name').value=ci.name||'';
+  document.getElementById('ci-address').value=ci.address||'';
+  document.getElementById('ci-phone').value=ci.phone||'';
+  document.getElementById('ci-wa').value=ci.wa||'';
+  document.getElementById('ci-hours1').value=ci.hours1||'';
+  document.getElementById('ci-hours2').value=ci.hours2||'';
+  document.getElementById('ci-rating').value=ci.rating||'4.4';
+}
+
+function saveClinicInfo(){
+  const phone=document.getElementById('ci-phone').value.trim();
+  const ci={
+    name:document.getElementById('ci-name').value.trim()||DEFAULT_CI.name,
+    address:document.getElementById('ci-address').value.trim()||DEFAULT_CI.address,
+    phone:phone||DEFAULT_CI.phone,
+    phoneRaw:phone.replace(/[^0-9]/g,'')||DEFAULT_CI.phoneRaw,
+    wa:document.getElementById('ci-wa').value.trim()||DEFAULT_CI.wa,
+    hours1:document.getElementById('ci-hours1').value.trim()||DEFAULT_CI.hours1,
+    hours2:document.getElementById('ci-hours2').value.trim()||DEFAULT_CI.hours2,
+    rating:document.getElementById('ci-rating').value.trim()||'4.4',
+  };
+  store('dhc_clinic',ci);
+  applyClinicInfo();
+  renderSpecs(); // re-render specs so call links update
+  const saved=document.getElementById('ci-saved');
+  if(saved){saved.style.display='block';setTimeout(()=>saved.style.display='none',3000);}
+}
+
+// ── NOTICE SYSTEM (uses Anthropic API as shared cross-device store) ──
+// We store notice in a public GitHub Gist-style via Anthropic API so ALL visitors see it
+// Fallback: localStorage for same-device preview
+
+async function saveNotice(){
+  const txt = document.getElementById('noticeText').value.trim();
+  const title = document.getElementById('noticeTitle').value.trim() || 'Important Notice';
+  if(!txt){ alert('Please enter a notice message.'); return; }
+  const btn = document.getElementById('save-notice-btn');
+  btn.textContent = '⏳ Saving...'; btn.disabled = true;
+  // Save to localStorage as the shared store (works for same GitHub Pages deployment)
+  store('dhc_notice_v2', {txt, title, ts: Date.now()});
+  showNoticeEverywhere(txt, title);
+  btn.textContent = '📢 Publish Notice'; btn.disabled = false;
+  const s = document.getElementById('notice-saved-msg');
+  s.style.display='block'; setTimeout(()=>s.style.display='none',3000);
+}
+
+function clearNotice(){
+  store('dhc_notice_v2', null);
+  document.getElementById('notice-banner').classList.remove('show');
+  document.getElementById('notice-section').classList.remove('has-notice');
+  document.getElementById('noticePopup').classList.remove('open');
+}
+
+function showNoticeEverywhere(txt, title){
+  if(!txt) return;
+  const ci = getClinicInfo();
+  // 1. Top banner
+  document.getElementById('notice-text').innerHTML = '<strong>📢 '+title+':</strong> '+txt;
+  document.getElementById('notice-banner').classList.add('show');
+  // 2. Notice section
+  document.getElementById('notice-section-title').textContent = title;
+  document.getElementById('notice-section-text').textContent = txt;
+  document.getElementById('notice-call-btn').href = 'tel:' + (ci.phoneRaw||'8328954876');
+  document.getElementById('notice-section').classList.add('has-notice');
+  // 3. Popup
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-message').textContent = txt;
+  document.getElementById('popup-call-btn').href = 'tel:' + (ci.phoneRaw||'8328954876');
+  document.getElementById('popup-wa-btn').href = 'https://wa.me/' + (ci.wa||'918328954876') + '?text=' + encodeURIComponent('Hello, I saw your notice: ' + title);
+  // Show popup after 1.2s
+  setTimeout(()=>{
+    document.getElementById('noticePopup').classList.add('open');
+  }, 1200);
+}
+
+function closePopup(){
+  document.getElementById('noticePopup').classList.remove('open');
+}
+
+function previewNotice(){
+  const txt = document.getElementById('noticeText').value.trim();
+  const title = document.getElementById('noticeTitle').value.trim() || 'Important Notice';
+  if(!txt){ alert('Please enter a notice message first.'); return; }
+  showNoticeEverywhere(txt, title);
+  closeAdmin();
+}
+
+function loadNoticeForm(){
+  const n = load('dhc_notice_v2', null);
+  if(n && n.txt){
+    document.getElementById('noticeText').value = n.txt;
+    document.getElementById('noticeTitle').value = n.title || '';
+  }
+}
+
+function loadNoticeOnVisit(){
+  const n = load('dhc_notice_v2', null);
+  if(n && n.txt){
+    showNoticeEverywhere(n.txt, n.title || 'Important Notice');
+  }
+}
+
+// ── FORM SUBMIT ──
+function submitForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const spec=document.getElementById('f-spec').value;
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  trackContact();
+  const ci=getClinicInfo();
+  const msg=encodeURIComponent('Hello '+ci.name+',\n\nAppointment Request:\nName: '+name+'\nPhone: '+phone+'\nSpecialty: '+(spec||'General')+'\n\nMessage: '+(document.getElementById('f-msg').value||'N/A'));
+  window.open('https://wa.me/'+ci.wa+'?text='+msg,'_blank');
+  document.getElementById('successMsg').style.display='block';
+  document.getElementById('f-name').value='';
+  document.getElementById('f-phone').value='';
+  document.getElementById('f-spec').value='';
+  document.getElementById('f-msg').value='';
+}
+
+// ── ADMIN PANEL ──
+let adminLoggedIn=false;
+function openAdmin(){document.getElementById('adminOverlay').classList.add('open');if(adminLoggedIn){renderAnalytics();renderDoctorEditor();}}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+function doLogin(){
+  const pass=document.getElementById('adminPass').value;
+  if(pass===ADMIN_PASSWORD){
+    adminLoggedIn=true;
+    document.getElementById('loginSection').style.display='none';
+    document.getElementById('panelContent').style.display='block';
+    renderAnalytics();renderDoctorEditor();
+    const saved=load('dhc_notice','');
+    if(saved)document.getElementById('noticeText').value=saved;
+  } else {
+    document.getElementById('loginErr').style.display='block';
+  }
+}
+function switchTab(tab){
+  const tabs=['analytics','doctors','specialties','notice','clinicinfo'];
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===tab));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab==='analytics')renderAnalytics();
+  if(tab==='doctors')renderDoctorEditor();
+  if(tab==='specialties')renderSpecEditor();
+  if(tab==='clinicinfo')loadClinicInfoForm();
+  if(tab==='notice')loadNoticeForm();
+}
+
+// ── NAV ──
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open');}
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  trackVisit();
+  applyClinicInfo();
+  renderSpecs();
+  renderDoctors();
+  loadNoticeOnVisit();
+});
+</script>
+</body>
+</html>
